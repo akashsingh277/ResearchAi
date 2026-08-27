@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f2f0ea;
+  --foreground: #20221e;
+  --ink-muted: #6f756c;
+  --line: #d5d6cb;
+  --acid: #d7f36b;
+  --panel: #fbfaf5;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* { box-sizing: border-box; }
+.research-shell { min-height: 100vh; background: radial-gradient(circle at 85% 12%, #e8edc4 0, transparent 26%), var(--background); }
+.topbar { display: flex; justify-content: space-between; align-items: center; max-width: 1180px; margin: auto; padding: 28px 32px; border-bottom: 1px solid var(--line); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.brand-mark { font-weight: 700; display: flex; align-items: center; gap: 11px; }
+.brand-mark span { display: grid; place-items: center; width: 31px; height: 31px; background: var(--foreground); color: var(--acid); font-size: 10px; letter-spacing: 0; }
+.system-status { color: var(--ink-muted); display: flex; align-items: center; gap: 8px; }
+.status-dot { width: 7px; height: 7px; border-radius: 50%; background: #82a34e; box-shadow: 0 0 0 4px #dfe8bc; }
+.workspace { max-width: 1180px; margin: auto; padding: 94px 32px 56px; }
+.intro { max-width: 720px; }
+.eyebrow, .panel-label { color: #78803b; font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
+h1 { margin: 20px 0 22px; font-size: clamp(48px, 7vw, 86px); line-height: .98; letter-spacing: -.045em; font-weight: 700; }
+h1 em { color: #7b8740; font-family: Georgia, serif; font-weight: 400; }
+.lede { max-width: 560px; color: var(--ink-muted); font-size: 17px; line-height: 1.6; }
+.research-panel { max-width: 760px; margin-top: 76px; padding: 28px; background: var(--panel); border: 1px solid var(--line); box-shadow: 12px 12px 0 #e2e3d8; }
+.panel-label { display: flex; gap: 14px; margin-bottom: 38px; }
+.panel-label span { color: var(--foreground); }
+label { display: block; margin-bottom: 12px; font-size: 18px; font-weight: 700; }
+textarea { display: block; width: 100%; min-height: 132px; resize: vertical; border: 0; border-bottom: 1px solid var(--line); background: transparent; padding: 12px 0; color: var(--foreground); font: inherit; font-size: 22px; line-height: 1.4; outline: none; }
+textarea:focus { border-color: #78803b; }
+textarea::placeholder { color: #a1a49a; }
+.form-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; color: var(--ink-muted); font-size: 12px; }
+button { border: 0; background: var(--foreground); color: var(--acid); padding: 15px 18px; font: inherit; font-weight: 700; cursor: pointer; transition: transform .2s, background .2s; }
+button span { margin-left: 22px; }
+button:hover:not(:disabled) { transform: translate(3px, -3px); background: #34382e; }
+button:disabled { cursor: wait; opacity: .65; }
+.error-message { color: #a33b2f; margin: 18px 0 0; font-size: 13px; }
+.queued-result { display: flex; align-items: flex-start; gap: 14px; margin-top: 24px; padding: 16px; background: #edf4cf; font-size: 14px; }
+.result-icon { background: #7b8740; color: white; padding: 4px 5px; font-size: 10px; font-weight: 700; }
+.queued-result p { margin: 4px 0 0; color: var(--ink-muted); }
+.agent-strip { display: grid; grid-template-columns: repeat(4, 1fr); max-width: 760px; margin-top: 62px; border-top: 1px solid var(--line); }
+.agent { display: flex; flex-direction: column; gap: 14px; padding: 17px 0; border-right: 1px solid var(--line); }
+.agent:not(:first-child) { padding-left: 18px; }
+.agent:last-child { border-right: 0; }
+.agent span { color: #92978b; font-size: 10px; }
+.agent b { font-size: 13px; }
+@media (max-width: 600px) { .topbar { padding: 20px; } .system-status { font-size: 0; } .workspace { padding: 62px 20px 40px; } h1 { font-size: 54px; } .lede { font-size: 15px; } .research-panel { margin-top: 54px; padding: 20px; box-shadow: 7px 7px 0 #e2e3d8; } textarea { font-size: 18px; } .agent-strip { margin-top: 48px; } .agent { gap: 10px; } .agent:not(:first-child) { padding-left: 10px; } .agent b { font-size: 11px; } }
